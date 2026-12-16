@@ -907,7 +907,10 @@ namespace FlowRunFinder
 
         private void ShowAdvancedSearchProgress()
         {
-            lblAdvancedSearchProgress.Text = "Candidate records: 0. 0% scanned, 0 matches";
+            lblAdvancedSearchCandidate.Text = "Candidate records: 0";
+            lblAdvancedSearchSkipped.Text = "Records skipped: 0";
+            lblAdvancedSearchEvaluated.Text = "Records evaluated: 0 (0 matches)";
+            lblAdvancedSearchPercent.Text = "Percentage evaluated: 0%";
             progressAdvancedSearch.Value = 0;
             advancedSearchProgressPanel.Visible = true;
             advancedSearchProgressPanel.BringToFront();
@@ -917,13 +920,24 @@ namespace FlowRunFinder
         {
             SafeUi(() =>
             {
-                lblAdvancedSearchProgress.Text = string.Format(
+                lblAdvancedSearchCandidate.Text = string.Format(
                     CultureInfo.InvariantCulture,
-                    "Candidate records: {0:N0}. {1}% scanned, {2:N0} matches",
-                    progress.CandidateRecordCount,
-                    progress.PercentScanned,
+                    "Candidate records: {0:N0}",
+                    progress.CandidateRecordCount);
+                lblAdvancedSearchSkipped.Text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Records skipped: {0:N0}",
+                    progress.SkippedRecordCount);
+                lblAdvancedSearchEvaluated.Text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Records evaluated: {0:N0} ({1:N0} matches)",
+                    progress.EvaluatedRecordCount,
                     progress.MatchCount);
-                progressAdvancedSearch.Value = progress.PercentScanned;
+                lblAdvancedSearchPercent.Text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Percentage evaluated: {0}%",
+                    progress.PercentEvaluated);
+                progressAdvancedSearch.Value = progress.PercentEvaluated;
             });
         }
 
