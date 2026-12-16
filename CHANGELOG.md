@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Updated the shared `FlowRunFinderV2.Core` dependency to version `1.3.0`.
+- Updated advanced-search rendering statistics to show candidate, skipped, evaluated, percentage evaluated, and match counts.
+
 ## 1.1.0
 
 - Refactored the XrmToolBox tool to use the shared `FlowRunFinderV2.Core` clients and query engine.
