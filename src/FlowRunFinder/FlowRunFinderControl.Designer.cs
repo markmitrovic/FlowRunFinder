@@ -48,7 +48,10 @@ namespace FlowRunFinder
         private Label lblBusy;
         private Button btnCancelBusyAction;
         private Panel advancedSearchProgressPanel;
-        private Label lblAdvancedSearchProgress;
+        private Label lblAdvancedSearchCandidate;
+        private Label lblAdvancedSearchSkipped;
+        private Label lblAdvancedSearchEvaluated;
+        private Label lblAdvancedSearchPercent;
         private ProgressBar progressAdvancedSearch;
         private Panel toastPanel;
         private Label lblToast;
@@ -111,7 +114,10 @@ namespace FlowRunFinder
             lblBusy = MakeBodyLabel("Working...");
             btnCancelBusyAction = MakeButton("Cancel", false);
             advancedSearchProgressPanel = new Panel();
-            lblAdvancedSearchProgress = MakeBodyLabel("Candidate records: 0. 0% scanned, 0 matches");
+            lblAdvancedSearchCandidate = MakeBodyLabel("Candidate records: 0");
+            lblAdvancedSearchSkipped = MakeBodyLabel("Records skipped: 0");
+            lblAdvancedSearchEvaluated = MakeBodyLabel("Records evaluated: 0 (0 matches)");
+            lblAdvancedSearchPercent = MakeBodyLabel("Percentage evaluated: 0%");
             progressAdvancedSearch = new ProgressBar();
             toastPanel = new Panel();
             lblToast = MakeBodyLabel("Copied to clipboard");
@@ -392,17 +398,26 @@ namespace FlowRunFinder
             btnCancelBusyAction.Visible = false;
 
             advancedSearchProgressPanel.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;
-            advancedSearchProgressPanel.Size = new Size(350, 70);
+            advancedSearchProgressPanel.Size = new Size(350, 132);
             advancedSearchProgressPanel.BackColor = Color.FromArgb(245, 247, 250);
             advancedSearchProgressPanel.BorderStyle = BorderStyle.FixedSingle;
             advancedSearchProgressPanel.Visible = false;
             advancedSearchProgressPanel.Padding = new Padding(12);
-            lblAdvancedSearchProgress.Location = new Point(12, 10);
-            lblAdvancedSearchProgress.Size = new Size(324, 20);
-            progressAdvancedSearch.Location = new Point(12, 38);
+            lblAdvancedSearchCandidate.Location = new Point(12, 8);
+            lblAdvancedSearchCandidate.Size = new Size(324, 20);
+            lblAdvancedSearchSkipped.Location = new Point(12, 30);
+            lblAdvancedSearchSkipped.Size = new Size(324, 20);
+            lblAdvancedSearchEvaluated.Location = new Point(12, 52);
+            lblAdvancedSearchEvaluated.Size = new Size(324, 20);
+            lblAdvancedSearchPercent.Location = new Point(12, 74);
+            lblAdvancedSearchPercent.Size = new Size(324, 20);
+            progressAdvancedSearch.Location = new Point(12, 104);
             progressAdvancedSearch.Size = new Size(324, 12);
             advancedSearchProgressPanel.Controls.Add(progressAdvancedSearch);
-            advancedSearchProgressPanel.Controls.Add(lblAdvancedSearchProgress);
+            advancedSearchProgressPanel.Controls.Add(lblAdvancedSearchPercent);
+            advancedSearchProgressPanel.Controls.Add(lblAdvancedSearchEvaluated);
+            advancedSearchProgressPanel.Controls.Add(lblAdvancedSearchSkipped);
+            advancedSearchProgressPanel.Controls.Add(lblAdvancedSearchCandidate);
 
             toastPanel.Anchor = AnchorStyles.Bottom;
             toastPanel.Size = new Size(180, 36);
